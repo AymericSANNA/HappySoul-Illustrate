@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="image-slot.js"></script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{margin:0;padding:0;}
+  image-slot{display:block;}
+  @keyframes drawerIn{from{transform:translateX(72px);opacity:.6;}to{transform:translateX(0);opacity:1;}}
+  @keyframes hsMenuSlide{from{transform:translateX(34px);}to{transform:translateX(0);}}
+  @keyframes hsMenuItem{from{opacity:0;transform:translateX(18px);}to{opacity:.8;transform:translateX(0);}}
+  .nav-burger{ display:none; }
+  @media (max-width:780px){
+    .site-nav{ padding:16px 20px !important; }
+    .brand{ font-size:18px !important; }
+    .page-main{ padding-left:22px !important; padding-right:22px !important; padding-top:88px !important; }
+    .gal-drawer{ width:min(420px,100vw) !important; }
+  }
+  @media (max-width:700px){
+    .nav-burger{ display:flex !important; }
+    .nav-links{ position:absolute !important; top:calc(100% + 16px) !important; right:0 !important; flex-direction:column !important; align-items:flex-end !important; gap:0 !important; background:transparent !important; padding:0 !important; border:none !important; box-shadow:none !important; display:none !important; }
+    .nav-links.open{ display:flex !important; animation:hsMenuSlide .85s cubic-bezier(.22,1,.36,1) both !important; }
+    .nav-links a{ font-size:13px !important; letter-spacing:.16em !important; white-space:nowrap; padding:11px 2px !important; border-bottom:1px dotted color-mix(in srgb, var(--hs-fg) 38%, transparent) !important; }
+    .nav-links a:last-child{ border-bottom:none !important; }
+    .nav-links.open a{ animation:hsMenuItem .6s cubic-bezier(.22,1,.36,1) both !important; }
+    .nav-links.open a:nth-child(1){ animation-delay:.12s !important; }
+    .nav-links.open a:nth-child(2){ animation-delay:.3s !important; }
+    .nav-links.open a:nth-child(3){ animation-delay:.48s !important; }
+  }
+</style>
+</helmet>
+<div style="position:relative;min-height:100vh;display:flex;flex-direction:column;background:{{ bg }};color:{{ fg }};--hs-bg:{{ bg }};--hs-fg:{{ fg }};transition:background .7s ease,color .7s ease;font-family:'Archivo',system-ui,sans-serif;overflow-x:hidden;">
+
+  <dc-import name="DotHills" dark="{{ dark }}" hint-size="100%,100%"></dc-import>
+
+  <nav class="site-nav" style="position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:22px 40px;background:{{ bg }};border-bottom:1px solid;border-color:color-mix(in srgb,currentColor 12%,transparent);">
+    <a href="HappySoul%20Illustrate.dc.html" class="brand" style="font-family:'Playfair Display',serif;font-weight:700;font-size:21px;letter-spacing:.02em;color:inherit;text-decoration:none;">HappySoul</a>
+    <div class="nav-actions" style="position:relative;display:flex;align-items:center;gap:20px;">
+      <div class="nav-links {{ menuClass }}" style="display:flex;align-items:center;gap:34px;">
+        <a href="Galerie.dc.html" style="font-size:12px;text-transform:uppercase;letter-spacing:.18em;color:inherit;text-decoration:none;opacity:1;border-bottom:1px solid currentColor;padding-bottom:3px;">Galerie</a>
+        <a href="A-propos.dc.html" style="font-size:12px;text-transform:uppercase;letter-spacing:.18em;color:inherit;text-decoration:none;opacity:.6;">À propos</a>
+        <a href="Contact.dc.html" style="font-size:12px;text-transform:uppercase;letter-spacing:.18em;color:inherit;text-decoration:none;opacity:.6;">Contact</a>
+      </div>
+      <button onClick="{{ toggleTheme }}" title="Changer de thème" class="nav-toggle" style="width:38px;height:38px;border-radius:50%;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:.85;">
+        <span style="width:15px;height:15px;border-radius:50%;border:1px solid currentColor;background:linear-gradient(90deg,currentColor 0 50%,transparent 50% 100%);"></span>
+      </button>
+      <button onClick="{{ toggleMenu }}" title="Menu" class="nav-burger" style="width:38px;height:38px;border:none;background:transparent;color:inherit;cursor:pointer;align-items:center;justify-content:center;opacity:.8;">
+        <svg width="20" height="14" viewBox="0 0 20 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="1" y1="1.5" x2="19" y2="1.5"/><line x1="1" y1="7" x2="19" y2="7"/><line x1="1" y1="12.5" x2="19" y2="12.5"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <main class="page-main" style="position:relative;z-index:1;flex:1;width:100%;max-width:1240px;margin:0 auto;padding:104px 40px 90px;">
+    <header style="text-align:center;margin-bottom:44px;">
+      <p style="font-size:12px;text-transform:uppercase;letter-spacing:.3em;opacity:.5;margin-bottom:18px;">Portfolio</p>
+      <h1 style="font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(44px,7vw,82px);line-height:1;">Galerie</h1>
+      <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;opacity:.7;margin-top:18px;">Chaque pièce, des milliers de points posés à la main.</p>
+      <p style="font-size:11.5px;letter-spacing:.04em;opacity:.55;margin:18px auto 0;max-width:520px;line-height:1.6;transition:opacity .4s ease;">{{ themeHint }}</p>
+    </header>
+
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:50px;">
+      <sc-for list="{{ filters }}" as="f" hint-placeholder-count="5">
+        <button onClick="{{ f.onClick }}" style="padding:9px 20px;border-radius:40px;border:1px solid currentColor;cursor:pointer;font-size:11px;text-transform:uppercase;letter-spacing:.16em;transition:background .3s ease,color .3s ease,opacity .3s ease;background:{{ f.bg }};color:{{ f.col }};opacity:{{ f.op }};">{{ f.name }}</button>
+      </sc-for>
+    </div>
+
+    <div ref="{{ gridWrapRef }}" style="transition:padding-right .55s cubic-bezier(.4,0,.2,1);">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,230px);justify-content:center;gap:26px 24px;">
+        <sc-for list="{{ works }}" as="w" hint-placeholder-count="9">
+          <button onClick="{{ w.onClick }}" style="display:{{ w.display }};width:100%;margin:0;padding:0;border:none;background:transparent;color:inherit;text-align:left;cursor:pointer;font:inherit;transition:opacity .3s ease;" style-hover="opacity:.85">
+            <div style="overflow:hidden;border-radius:4px;outline:2px solid {{ w.ringColor }};outline-offset:3px;transition:outline-color .35s ease;">
+              <image-slot id="{{ w.slot }}" style="width:100%;aspect-ratio:4 / 5;pointer-events:none;filter:{{ artFilter }};" shape="rounded" radius="4" placeholder="{{ w.title }}"></image-slot>
+            </div>
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:12px;">
+              <span style="font-family:'Playfair Display',serif;font-size:17px;">{{ w.title }}</span>
+              <span style="font-size:10px;text-transform:uppercase;letter-spacing:.16em;opacity:.5;white-space:nowrap;">{{ w.medium }}</span>
+            </div>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </main>
+
+  <sc-if value="{{ panelOpen }}" hint-placeholder-val="{{ false }}">
+  <aside class="gal-drawer" style="position:fixed;top:0;right:0;bottom:0;width:min(454px,92vw);z-index:40;overflow-y:auto;background:{{ bg }};border-left:1px solid color-mix(in srgb,currentColor 14%,transparent);box-shadow:-24px 0 50px rgba(0,0,0,.14);animation:drawerIn .5s cubic-bezier(.4,0,.2,1) both;">
+    <div style="padding:30px 34px 60px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
+        <span style="font-size:11px;text-transform:uppercase;letter-spacing:.24em;opacity:.5;">{{ selectedCat }}</span>
+        <button onClick="{{ onClose }}" title="Fermer" style="width:34px;height:34px;border-radius:50%;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;font-size:17px;line-height:1;display:flex;align-items:center;justify-content:center;opacity:.7;">×</button>
+      </div>
+      <image-slot id="{{ selectedSlot }}" style="width:100%;aspect-ratio:4 / 5;filter:{{ artFilter }};" shape="rounded" radius="4" placeholder="Déposez l'image ici"></image-slot>
+      <h2 style="font-family:'Playfair Display',serif;font-weight:700;font-size:30px;line-height:1.1;margin:24px 0 6px;">{{ selectedTitle }}</h2>
+      <p style="font-size:11px;text-transform:uppercase;letter-spacing:.18em;opacity:.55;margin-bottom:18px;">{{ selectedMedium }}</p>
+      <p style="font-size:15px;line-height:1.75;opacity:.8;">{{ selectedDesc }}</p>
+      <a href="Contact.dc.html" style="display:inline-block;margin-top:28px;font-size:11px;text-transform:uppercase;letter-spacing:.2em;color:inherit;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:4px;opacity:.8;">Commander une pièce →</a>
+    </div>
+  </aside>
+  </sc-if>
+
+  <footer style="position:relative;z-index:1;border-top:1px solid;border-color:color-mix(in srgb,currentColor 16%,transparent);padding:30px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;letter-spacing:.08em;opacity:.6;">
+    <span style="font-family:'Playfair Display',serif;">HappySoul Illustrate — Illustration au pointillé</span>
+    <span>© 2026</span>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  FILTERS = ['Tout', 'Portraits', 'Nature', 'Animaux', 'Commandes'];
+  WORKS = [
+    { slot: 'gal-1', title: 'Regard', medium: 'Encre · pointillé', cat: 'Portraits', desc: "Un portrait au regard suspendu, construit point par point sur près de deux semaines de travail." },
+    { slot: 'gal-2', title: 'Forêt silencieuse', medium: 'Encre · A3', cat: 'Nature', desc: "Une forêt brumeuse où seule la densité des points dessine la profondeur et la lumière du sous-bois." },
+    { slot: 'gal-3', title: 'Le renard', medium: 'Encre · pointillé', cat: 'Animaux', desc: "Étude animalière : la fourrure est entièrement rendue par la variation de densité, sans aucun trait." },
+    { slot: 'gal-4', title: 'Plume', medium: 'Encre · A4', cat: 'Nature', desc: "Une plume isolée — un exercice de légèreté, de transparence et de contraste." },
+    { slot: 'gal-5', title: 'Mémoire', medium: 'Encre · pointillé', cat: 'Portraits', desc: "Portrait de mémoire, aux traits adoucis par l'estompe progressive des points." },
+    { slot: 'gal-6', title: 'Le hibou', medium: 'Encre · A3', cat: 'Animaux', desc: "Regard nocturne, plumage construit en trame serrée et contrastée." },
+    { slot: 'gal-7', title: 'Floraison', medium: 'Encre · pointillé', cat: 'Nature', desc: "Composition florale, du bouton dense jusqu'à la corolle aérée." },
+    { slot: 'gal-8', title: 'Sur mesure I', medium: 'Commande privée', cat: 'Commandes', desc: "Commande privée — sujet confidentiel, grand format A2 réalisé à la main." },
+    { slot: 'gal-9', title: 'Mains', medium: 'Encre · pointillé', cat: 'Portraits', desc: "Étude de mains : la peau y révèle le plus de nuances et de micro-textures." }
+  ];
+
+  state = {
+    dark: (() => { try { return localStorage.getItem('hs-theme') === 'dark'; } catch (e) { return false; } })(),
+    filter: 'Tout',
+    selected: null,
+    menuOpen: false
+  };
+
+  gridWrapRef = React.createRef();
+
+  componentDidMount() { this._applyPanel(); }
+  componentDidUpdate() { this._applyPanel(); }
+
+  _applyPanel() {
+    const g = this.gridWrapRef.current;
+    if (g) g.style.paddingRight = this.state.selected ? 'min(486px, 50vw)' : '0px';
+  }
+
+  toggleTheme = () => this.setState(s => { const dark = !s.dark; try { localStorage.setItem('hs-theme', dark ? 'dark' : 'light'); } catch (e) {} return { dark }; });
+  toggleMenu = () => this.setState(s => ({ menuOpen: !s.menuOpen }));
+  setFilter = (name) => this.setState(s => ({ filter: name, selected: (s.selected && s.selected.cat !== name && name !== 'Tout') ? null : s.selected }));
+  selectWork = (w) => this.setState({ selected: w });
+  onClose = () => this.setState({ selected: null });
+
+  renderVals() {
+    const dark = this.state.dark;
+    const bg = dark ? '#0a0a0b' : '#f4f3ef';
+    const fg = dark ? '#ecebe7' : '#16150e';
+    const filters = this.FILTERS.map(name => {
+      const active = this.state.filter === name;
+      return { name, active, onClick: () => this.setFilter(name), op: active ? 1 : 0.6, bg: active ? fg : 'transparent', col: active ? bg : fg };
+    });
+    const sel = this.state.selected;
+    const works = this.WORKS.map(w => {
+      const visible = this.state.filter === 'Tout' || w.cat === this.state.filter;
+      return Object.assign({}, w, {
+        display: visible ? 'block' : 'none',
+        onClick: () => this.selectWork(w),
+        ringColor: sel && sel.slot === w.slot ? 'currentColor' : 'transparent'
+      });
+    });
+    return {
+      dark, bg, fg, toggleTheme: this.toggleTheme, filters, works,
+      toggleMenu: this.toggleMenu, menuClass: this.state.menuOpen ? 'open' : '',
+      artFilter: dark ? 'invert(1)' : 'none',
+      themeHint: dark
+        ? "Vous êtes en thème sombre : les œuvres sont à l'encre blanche sur fond noir. Repassez en clair pour les voir à l'encre noire sur fond blanc."
+        : "Astuce : passez en thème sombre pour découvrir les œuvres à l'encre blanche sur fond noir.",
+      gridWrapRef: this.gridWrapRef,
+      panelOpen: !!sel,
+      onClose: this.onClose,
+      selectedSlot: sel ? sel.slot : 'gal-panel-view',
+      selectedTitle: sel ? sel.title : '',
+      selectedMedium: sel ? sel.medium : '',
+      selectedCat: sel ? sel.cat : '',
+      selectedDesc: sel ? sel.desc : ''
+    };
+  }
+}
+</script>
+</body>
+</html>

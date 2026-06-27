@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=Dancing+Script:wght@700&family=Anton&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="image-slot.js"></script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{margin:0;padding:0;}
+  @keyframes hs-scroll{0%{transform:scaleY(0);transform-origin:top;}45%{transform:scaleY(1);transform-origin:top;}55%{transform:scaleY(1);transform-origin:bottom;}100%{transform:scaleY(0);transform-origin:bottom;}}
+  image-slot{display:block;}
+  @media (max-height:640px){ .hs-cue{display:none !important;} }
+  @keyframes hsMenuSlide{from{transform:translateX(34px);}to{transform:translateX(0);}}
+  @keyframes hsMenuItem{from{opacity:0;transform:translateX(18px);}to{opacity:.8;transform:translateX(0);}}
+  .nav-burger{ display:none; }
+  @media (max-width:780px){
+    .site-nav{ padding:18px 22px !important; }
+    .brand{ font-size:18px !important; }
+    .trail-btn{ display:none !important; }
+    .sec-pad{ padding-left:22px !important; padding-right:22px !important; }
+    .sec-galerie{ padding-top:96px !important; }
+    .sec-about{ padding-top:60px !important; padding-bottom:80px !important; }
+  }
+  @media (max-width:700px){
+    .nav-burger{ display:flex !important; }
+    .nav-links{ position:absolute !important; top:calc(100% + 16px) !important; right:0 !important; flex-direction:column !important; align-items:flex-end !important; gap:0 !important; background:transparent !important; padding:0 !important; border:none !important; box-shadow:none !important; display:none !important; }
+    .nav-links.open{ display:flex !important; animation:hsMenuSlide .85s cubic-bezier(.22,1,.36,1) both !important; }
+    .nav-links a{ font-size:13px !important; letter-spacing:.16em !important; white-space:nowrap; padding:11px 2px !important; border-bottom:1px dotted color-mix(in srgb, var(--hs-fg) 38%, transparent) !important; }
+    .nav-links a:last-child{ border-bottom:none !important; }
+    .nav-links.open a{ animation:hsMenuItem .6s cubic-bezier(.22,1,.36,1) both !important; }
+    .nav-links.open a:nth-child(1){ animation-delay:.12s !important; }
+    .nav-links.open a:nth-child(2){ animation-delay:.3s !important; }
+    .nav-links.open a:nth-child(3){ animation-delay:.48s !important; }
+  }
+</style>
+</helmet>
+<div style="position:relative;min-height:100vh;background:{{ bg }};color:{{ fg }};--hs-bg:{{ bg }};--hs-fg:{{ fg }};transition:background .7s ease,color .7s ease;font-family:'Archivo',system-ui,sans-serif;overflow-x:hidden;">
+
+  <div aria-hidden="true" style="position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;">
+    <div ref="{{ backRef }}" style="position:absolute;left:0;right:0;bottom:0;height:36vh;color:{{ hb }};background-color:{{ bg }};visibility:hidden;background-image:radial-gradient(circle, currentColor 1.5px, transparent 2.1px),radial-gradient(circle, currentColor 1.5px, transparent 2.1px);background-size:6px 6px,6px 6px;background-position:0 0,3px 3px;opacity:1;"></div>
+    <div ref="{{ midRef }}" style="position:absolute;left:0;right:0;bottom:0;height:28vh;color:{{ hm }};background-color:{{ bg }};visibility:hidden;background-image:radial-gradient(circle, currentColor 1.5px, transparent 2.1px),radial-gradient(circle, currentColor 1.5px, transparent 2.1px);background-size:6px 6px,6px 6px;background-position:0 0,3px 3px;opacity:1;"></div>
+    <div ref="{{ frontRef }}" style="position:absolute;left:0;right:0;bottom:0;height:21vh;color:{{ hf }};background-color:{{ bg }};visibility:hidden;background-image:radial-gradient(circle, currentColor 1.5px, transparent 2.1px),radial-gradient(circle, currentColor 1.5px, transparent 2.1px);background-size:6px 6px,6px 6px;background-position:0 0,3px 3px;opacity:1;"></div>
+  </div>
+
+  <canvas ref="{{ trailRef }}" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15;"></canvas>
+
+  <nav class="site-nav" style="position:absolute;top:0;left:0;width:100%;display:flex;align-items:center;justify-content:space-between;padding:28px 40px;z-index:20;pointer-events:none;">
+    <a href="HappySoul%20Illustrate.dc.html" class="brand" style="font-family:'Playfair Display',serif;font-weight:700;font-size:21px;letter-spacing:.02em;pointer-events:auto;color:inherit;text-decoration:none;">HappySoul</a>
+    <div class="nav-actions" style="position:relative;display:flex;align-items:center;gap:20px;pointer-events:auto;">
+      <div class="nav-links {{ menuClass }}" style="display:flex;align-items:center;gap:34px;">
+        <a href="Galerie.dc.html" style="font-size:12px;text-transform:uppercase;letter-spacing:.18em;color:inherit;text-decoration:none;opacity:.65;">Galerie</a>
+        <a href="A-propos.dc.html" style="font-size:12px;text-transform:uppercase;letter-spacing:.18em;color:inherit;text-decoration:none;opacity:.65;">À propos</a>
+        <a href="Contact.dc.html" style="font-size:12px;text-transform:uppercase;letter-spacing:.18em;color:inherit;text-decoration:none;opacity:.65;">Contact</a>
+      </div>
+      <button onClick="{{ toggleTrail }}" title="{{ trailTitle }}" class="nav-toggle trail-btn" style="pointer-events:auto;width:38px;height:38px;border-radius:50%;border:1px solid currentColor;background:{{ trailBg }};color:{{ trailFg }};cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .3s ease,color .3s ease;">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><circle cx="4" cy="13.5" r="1.5"/><circle cx="9" cy="9" r="1.5"/><circle cx="14" cy="4.5" r="1.5"/></svg>
+      </button>
+      <button onClick="{{ toggleTheme }}" title="Changer de thème" class="nav-toggle" style="pointer-events:auto;width:38px;height:38px;border-radius:50%;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:.85;">
+        <span style="width:15px;height:15px;border-radius:50%;border:1px solid currentColor;background:linear-gradient(90deg,currentColor 0 50%,transparent 50% 100%);"></span>
+      </button>
+      <button onClick="{{ toggleMenu }}" title="Menu" class="nav-burger" style="pointer-events:auto;width:38px;height:38px;border:none;background:transparent;color:inherit;cursor:pointer;align-items:center;justify-content:center;opacity:.8;">
+        <svg width="20" height="14" viewBox="0 0 20 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="1" y1="1.5" x2="19" y2="1.5"/><line x1="1" y1="7" x2="19" y2="7"/><line x1="1" y1="12.5" x2="19" y2="12.5"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <section style="position:relative;height:100vh;width:100%;overflow:hidden;z-index:1;">
+    <canvas ref="{{ canvasRef }}" style="position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;"></canvas>
+
+    <div style="position:absolute;left:50%;top:60%;transform:translateX(-50%);text-align:center;z-index:3;pointer-events:none;width:90%;max-width:640px;">
+      <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:24px;line-height:1.3;opacity:.82;">Des milliers de points, une seule âme.</p>
+      <p style="margin-top:10px;font-size:12px;text-transform:uppercase;letter-spacing:.32em;opacity:.5;">Illustration au pointillé · fait main</p>
+      <a href="Galerie.dc.html" style="pointer-events:auto;display:inline-block;margin-top:30px;padding:14px 34px;border:1px solid currentColor;border-radius:40px;font-size:12px;text-transform:uppercase;letter-spacing:.2em;color:inherit;text-decoration:none;transition:background .35s ease,color .35s ease;" style-hover="background:{{ fg }};color:{{ bg }};">Découvrir la galerie</a>
+    </div>
+
+    <div class="hs-cue" style="position:absolute;left:50%;bottom:34px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;z-index:3;pointer-events:none;opacity:.55;">
+      <span style="font-size:10px;text-transform:uppercase;letter-spacing:.28em;">Défiler</span>
+      <span style="width:1px;height:46px;background:currentColor;animation:hs-scroll 2.4s ease-in-out infinite;"></span>
+    </div>
+  </section>
+
+  <section id="galerie" class="sec-pad sec-galerie" style="position:relative;z-index:1;padding:130px 40px 60px;max-width:1240px;margin:0 auto;">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:16px;border-bottom:1px solid;border-color:color-mix(in srgb,currentColor 18%,transparent);padding-bottom:26px;margin-bottom:48px;">
+      <div>
+        <p style="font-size:12px;text-transform:uppercase;letter-spacing:.28em;opacity:.5;margin-bottom:14px;">Galerie</p>
+        <h2 style="font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(34px,5vw,56px);line-height:1;">Œuvres choisies</h2>
+      </div>
+      <a href="Galerie.dc.html" style="font-size:12px;text-transform:uppercase;letter-spacing:.2em;color:inherit;text-decoration:none;opacity:.7;border-bottom:1px solid currentColor;padding-bottom:4px;">Voir toute la galerie →</a>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px;">
+      <image-slot id="hs-work-1" style="width:100%;aspect-ratio:3/4;" shape="rounded" radius="4" placeholder="Œuvre 01"></image-slot>
+      <image-slot id="hs-work-2" style="width:100%;aspect-ratio:3/4;" shape="rounded" radius="4" placeholder="Œuvre 02"></image-slot>
+      <image-slot id="hs-work-3" style="width:100%;aspect-ratio:3/4;" shape="rounded" radius="4" placeholder="Œuvre 03"></image-slot>
+    </div>
+  </section>
+
+  <section id="apropos" class="sec-pad sec-about" style="position:relative;z-index:1;padding:90px 40px 110px;max-width:880px;margin:0 auto;text-align:center;">
+    <p style="font-size:12px;text-transform:uppercase;letter-spacing:.28em;opacity:.5;margin-bottom:26px;">L'artiste</p>
+    <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(24px,3.4vw,34px);line-height:1.45;font-weight:400;">Je crée des illustrations au pointillé, entièrement à la main. Chaque œuvre naît de milliers de points patiemment posés<br>…<br>jusqu'à ce qu'une âme émerge du papier.</p>
+    <div id="contact" style="display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:46px;">
+      <a href="A-propos.dc.html" style="padding:14px 32px;border:1px solid currentColor;border-radius:40px;font-size:12px;text-transform:uppercase;letter-spacing:.2em;color:inherit;text-decoration:none;opacity:.85;">En savoir plus</a>
+      <a href="Contact.dc.html" style="padding:14px 34px;border-radius:40px;font-size:12px;text-transform:uppercase;letter-spacing:.2em;text-decoration:none;background:{{ fg }};color:{{ bg }};transition:opacity .3s ease;" style-hover="opacity:.82;">Me contacter</a>
+    </div>
+  </section>
+
+  <footer style="position:relative;z-index:1;border-top:1px solid;border-color:color-mix(in srgb,currentColor 16%,transparent);padding:30px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;letter-spacing:.08em;opacity:.6;">
+    <span style="font-family:'Playfair Display',serif;">HappySoul Illustrate — Illustration au pointillé</span>
+    <span>© 2026</span>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:&quot;100%&quot;},&quot;titleFont&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Serif&quot;,&quot;Script&quot;,&quot;Sans&quot;],&quot;default&quot;:&quot;Serif&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Typographie&quot;,&quot;label&quot;:&quot;Police du titre&quot;},&quot;dotLayout&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Grille&quot;,&quot;Dispersé&quot;,&quot;Trame&quot;,&quot;Contour&quot;],&quot;default&quot;:&quot;Contour&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Points du titre&quot;,&quot;label&quot;:&quot;Disposition&quot;},&quot;dotStyle&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Rond&quot;,&quot;Carré&quot;,&quot;Varié&quot;,&quot;Encre&quot;],&quot;default&quot;:&quot;Encre&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Points du titre&quot;,&quot;label&quot;:&quot;Type de points&quot;},&quot;density&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:2,&quot;min&quot;:2,&quot;max&quot;:6,&quot;step&quot;:1,&quot;unit&quot;:&quot;px&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Points du titre&quot;,&quot;label&quot;:&quot;Finesse (pas d'échantillonnage)&quot;},&quot;entrance&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Convergence&quot;,&quot;Stylo&quot;,&quot;Chute&quot;,&quot;Montée&quot;,&quot;Spirale&quot;,&quot;Fondu&quot;],&quot;default&quot;:&quot;Stylo&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Apparition&quot;,&quot;label&quot;:&quot;Effet d'apparition&quot;},&quot;entranceSpeed&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1,&quot;min&quot;:1,&quot;max&quot;:10,&quot;step&quot;:1,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Apparition&quot;,&quot;label&quot;:&quot;Vitesse d'apparition&quot;},&quot;hoverEffect&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Repousser&quot;,&quot;Attirer&quot;,&quot;Tourbillon&quot;,&quot;Dispersion&quot;,&quot;Aucun&quot;],&quot;default&quot;:&quot;Tourbillon&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Survol&quot;,&quot;label&quot;:&quot;Effet au survol&quot;},&quot;repel&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:200,&quot;min&quot;:1,&quot;max&quot;:200,&quot;step&quot;:1,&quot;unit&quot;:&quot;px&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Survol&quot;,&quot;label&quot;:&quot;Rayon d'action&quot;},&quot;trailSize&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:2,&quot;min&quot;:1,&quot;max&quot;:10,&quot;step&quot;:0.5,&quot;unit&quot;:&quot;px&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Traînée au curseur&quot;,&quot;label&quot;:&quot;Taille des points&quot;},&quot;trailRate&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:13,&quot;min&quot;:1,&quot;max&quot;:30,&quot;step&quot;:1,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Traînée au curseur&quot;,&quot;label&quot;:&quot;Fréquence (points/s)&quot;},&quot;trailLife&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:2,&quot;min&quot;:0.5,&quot;max&quot;:10,&quot;step&quot;:0.5,&quot;unit&quot;:&quot;s&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Traînée au curseur&quot;,&quot;label&quot;:&quot;Durée avant disparition&quot;}}">
+class Component extends DCLogic {
+  state = {
+    dark: (() => { try { return localStorage.getItem('hs-theme') === 'dark'; } catch (e) { return false; } })(),
+    trailOn: (() => { try { return localStorage.getItem('hs-trail') !== '0'; } catch (e) { return true; } })(),
+    menuOpen: false
+  };
+  trailRef = React.createRef();
+  canvasRef = React.createRef();
+  backRef = React.createRef();
+  midRef = React.createRef();
+  frontRef = React.createRef();
+
+  componentDidMount() {
+    this.mouse = { x: -9999, y: -9999 };
+    this.particles = [];
+    this._trail = [];
+    this._lastTrail = 0;
+    this._running = false;
+    this._fontsLoaded = false;
+    this.scrollY = 0;
+    window.addEventListener('resize', this._onResize);
+    window.addEventListener('mousemove', this._onMove);
+    window.addEventListener('touchmove', this._onTouch, { passive: true });
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    this._buildHills();
+    this._init();
+  }
+
+  _waveMask(P, base, a1, k1, a2, k2, ph) {
+    const TAU = Math.PI * 2;
+    let d = '';
+    for (let x = 0; x <= P; x += 6) {
+      const y = base - a1 * Math.sin(TAU * k1 * x / P) - a2 * Math.sin(TAU * k2 * x / P + ph);
+      d += (x === 0 ? 'M' : 'L') + x.toFixed(1) + ',' + y.toFixed(2) + ' ';
+    }
+    d += 'L' + P + ',100 L0,100 Z';
+    const svg = "<svg xmlns='http://www.w3.org/2000/svg' width='" + P + "' height='100' viewBox='0 0 " + P + " 100' preserveAspectRatio='none'><path d='" + d + "' fill='#000'/></svg>";
+    return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+  }
+
+  _buildHills() {
+    // ordre: front (zone 1), mid (zone 2), back (zone 3)
+    this._hillDefs = [
+      { el: this.frontRef.current, P: 522, base: 54, a1: 9,  k1: 1, a2: 5, k2: 2, ph: 0.6, sx: 17, par: 0.13 },
+      { el: this.midRef.current,   P: 678, base: 42, a1: 13, k1: 1, a2: 6, k2: 2, ph: 2.1, sx: 10, par: 0.08 },
+      { el: this.backRef.current,  P: 858, base: 30, a1: 16, k1: 1, a2: 7, k2: 3, ph: 4.0, sx: 5.5, par: 0.045 }
+    ];
+    this._hillDefs.forEach(d => {
+      const el = d.el; if (!el) return;
+      const url = this._waveMask(d.P, d.base, d.a1, d.k1, d.a2, d.k2, d.ph);
+      el.style.webkitMaskImage = url;
+      el.style.maskImage = url;
+      el.style.webkitMaskRepeat = 'repeat-x';
+      el.style.maskRepeat = 'repeat-x';
+      el.style.webkitMaskSize = d.P + 'px 100%';
+      el.style.maskSize = d.P + 'px 100%';
+      el.style.webkitMaskPosition = '0px 100%';
+      el.style.maskPosition = '0px 100%';
+      el.style.visibility = 'visible';
+    });
+  }
+
+  _onScroll = () => {
+    this.scrollY = window.scrollY || document.documentElement.scrollTop || 0;
+  };
+
+  componentDidUpdate(prevProps) {
+    const p = prevProps || {};
+    if (p.titleFont !== this.props.titleFont || p.density !== this.props.density || p.dotLayout !== this.props.dotLayout) {
+      if (this._fontsLoaded) this._setup(true);
+    } else if (p.entrance !== this.props.entrance || p.entranceSpeed !== this.props.entranceSpeed) {
+      if (this.particles) { this._applyEntrance(this.particles); this._entranceStart = performance.now(); }
+    }
+  }
+
+  componentWillUnmount() {
+    cancelAnimationFrame(this.raf);
+    clearTimeout(this._rt);
+    window.removeEventListener('resize', this._onResize);
+    window.removeEventListener('mousemove', this._onMove);
+    window.removeEventListener('touchmove', this._onTouch);
+    window.removeEventListener('scroll', this._onScroll);
+  }
+
+  _onMove = (e) => {
+    const c = this.canvasRef.current; if (!c) return;
+    const r = c.getBoundingClientRect();
+    this.mouse.x = e.clientX - r.left;
+    this.mouse.y = e.clientY - r.top;
+    this._spawnTrail(e.clientX, e.clientY);
+  };
+
+  _spawnTrail(cx, cy) {
+    if (!this.state.trailOn || !this._trail) return;
+    const now = performance.now();
+    const rate = (this.props && this.props.trailRate) || 12;
+    if (now - (this._lastTrail || 0) < 1000 / rate) return;
+    this._lastTrail = now;
+    const size = (this.props && this.props.trailSize) || 3;
+    this._trail.push({
+      x: cx + (Math.random() - 0.5) * 4,
+      y: cy + (Math.random() - 0.5) * 4,
+      born: now,
+      s: size * (0.7 + Math.random() * 0.6)
+    });
+    if (this._trail.length > 2500) this._trail.shift();
+  }
+  _onTouch = (e) => {
+    const c = this.canvasRef.current; if (!c || !e.touches[0]) return;
+    const r = c.getBoundingClientRect();
+    this.mouse.x = e.touches[0].clientX - r.left;
+    this.mouse.y = e.touches[0].clientY - r.top;
+    this._spawnTrail(e.touches[0].clientX, e.touches[0].clientY);
+  };
+  _onResize = () => {
+    clearTimeout(this._rt);
+    this._rt = setTimeout(() => { if (this._fontsLoaded) this._setup(false); }, 160);
+  };
+
+  async _loadFonts() {
+    const list = ['700 120px "Playfair Display"', 'italic 500 60px "Cormorant Garamond"', '700 120px "Dancing Script"', '120px "Anton"', '600 60px "Archivo"'];
+    try { await Promise.all(list.map(f => document.fonts.load(f))); } catch (e) {}
+    try { await document.fonts.ready; } catch (e) {}
+  }
+
+  async _init() {
+    if (!this._fontsLoaded) { await this._loadFonts(); this._fontsLoaded = true; }
+    this._setup(true);
+    if (!this._running) { this._running = true; this.raf = requestAnimationFrame(this._loop); }
+  }
+
+  _setup(replay) {
+    const canvas = this.canvasRef.current; if (!canvas) return;
+    const host = canvas.parentElement;
+    const rect = host.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    this.w = Math.max(1, rect.width);
+    this.h = Math.max(1, rect.height);
+    canvas.width = Math.floor(this.w * dpr);
+    canvas.height = Math.floor(this.h * dpr);
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    this.ctx = ctx;
+    const tc = this.trailRef.current;
+    if (tc) {
+      const vw = window.innerWidth, vh = window.innerHeight;
+      tc.width = Math.floor(vw * dpr); tc.height = Math.floor(vh * dpr);
+      tc.style.width = vw + 'px'; tc.style.height = vh + 'px';
+      const tctx = tc.getContext('2d');
+      tctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      this.trailCtx = tctx;
+    }
+    this._buildParticles(replay);
+  }
+
+  _applyEntrance(ps) {
+    const mode = (this.props && this.props.entrance) || 'Convergence';
+    const w = this.w, h = this.h, cx = w / 2, cy = h * 0.4;
+    const TAU = Math.PI * 2;
+    const speed = (this.props && this.props.entranceSpeed) || 5;
+    const dur = 4000 / Math.max(1, speed);   // fenêtre d'apparition (ms) pilotée par la vitesse
+    this._entranceDur = dur;
+    this._entranceEnd = dur + 800;
+    for (let i = 0; i < ps.length; i++) {
+      const p = ps[i];
+      if (mode === 'Chute') {
+        p.x0 = p.tx + (Math.random() - 0.5) * 26; p.y0 = -(Math.random() * h * 0.7) - 20;
+        p.delay = Math.random() * dur; p.fade = 1;
+      } else if (mode === 'Montée') {
+        p.x0 = p.tx + (Math.random() - 0.5) * 26; p.y0 = h + Math.random() * h * 0.7 + 20;
+        p.delay = Math.random() * dur; p.fade = 1;
+      } else if (mode === 'Spirale') {
+        const a = Math.random() * TAU, rad = Math.max(w, h) * 0.6;
+        p.x0 = cx + Math.cos(a) * rad; p.y0 = cy + Math.sin(a) * rad;
+        p.delay = ((Math.atan2(p.ty - cy, p.tx - cx) + Math.PI) / TAU) * dur + Math.random() * (dur * 0.12); p.fade = 1;
+      } else if (mode === 'Stylo') {
+        // apparition sur place, ordre totalement aléatoire
+        p.x0 = p.tx; p.y0 = p.ty; p.delay = Math.random() * dur; p.fade = 150;
+      } else if (mode === 'Fondu') {
+        p.x0 = p.tx; p.y0 = p.ty; p.delay = Math.random() * dur; p.fade = 600;
+      } else { // Convergence : depuis toute la page
+        p.x0 = Math.random() * w; p.y0 = Math.random() * h; p.delay = Math.random() * (dur * 0.6); p.fade = 1;
+      }
+      p.x = p.x0; p.y = p.y0; p.vx = 0; p.vy = 0; p.reveal = 0;
+    }
+  }
+
+  _fontFor(big, small) {
+    const f = (this.props && this.props.titleFont) || 'Serif';
+    if (f === 'Script') return { big: '700 ' + big + 'px "Dancing Script", cursive', small: 'italic 500 ' + small + 'px "Cormorant Garamond", serif', bigGap: '0em', smallGap: '0.18em' };
+    if (f === 'Sans') return { big: '400 ' + big + 'px "Anton", sans-serif', small: '600 ' + small + 'px "Archivo", sans-serif', bigGap: '0.01em', smallGap: '0.42em' };
+    return { big: '700 ' + big + 'px "Playfair Display", serif', small: 'italic 500 ' + small + 'px "Cormorant Garamond", serif', bigGap: '-0.01em', smallGap: '0.4em' };
+  }
+
+  _sampleTargets(data, w, h, step) {
+    const layout = (this.props && this.props.dotLayout) || 'Grille';
+    const ink = (x, y) => { x |= 0; y |= 0; if (x < 0 || y < 0 || x >= w || y >= h) return false; return data[(y * w + x) * 4 + 3] > 130; };
+    const t = [];
+    const jit = step * 1.5;
+    const rj = () => (Math.random() - 0.5) * step;
+    if (layout === 'Trame') {
+      // grille alignée = trame comics/manga
+      for (let y = 0; y < h; y += step) for (let x = 0; x < w; x += step) if (ink(x, y)) t.push(x, y);
+    } else if (layout === 'Dispersé') {
+      // semis aléatoire = stippling à la main
+      let n = 0;
+      for (let y = 0; y < h; y += step) for (let x = 0; x < w; x += step) if (ink(x, y)) n++;
+      let tries = 0; const max = n * 50;
+      while (t.length / 2 < n && tries < max) {
+        const rx = Math.random() * w, ry = Math.random() * h;
+        if (ink(rx, ry)) t.push(rx, ry);
+        tries++;
+      }
+    } else if (layout === 'Contour') {
+      // accent sur les bords (croquis), intérieur clairsemé
+      for (let y = 0; y < h; y += step) for (let x = 0; x < w; x += step) {
+        if (!ink(x, y)) continue;
+        const edge = !ink(x - step, y) || !ink(x + step, y) || !ink(x, y - step) || !ink(x, y + step);
+        if (edge) { t.push(x + rj(), y + rj()); t.push(x + rj(), y + rj()); }
+        else if (Math.random() < 0.3) t.push(x + (Math.random() - 0.5) * jit, y + (Math.random() - 0.5) * jit);
+      }
+    } else {
+      // Grille (défaut) : grille avec léger désordre
+      for (let y = 0; y < h; y += step) for (let x = 0; x < w; x += step) if (ink(x, y)) t.push(x + (Math.random() - 0.5) * jit, y + (Math.random() - 0.5) * jit);
+    }
+    return t;
+  }
+
+  _buildParticles(replay) {
+    const w = this.w, h = this.h;
+    const off = document.createElement('canvas');
+    off.width = w; off.height = h;
+    const o = off.getContext('2d');
+    o.clearRect(0, 0, w, h);
+    o.fillStyle = '#fff';
+    o.textAlign = 'center';
+    o.textBaseline = 'middle';
+
+    const big = Math.min(w * 0.115, h * 0.24, 178);
+    const small = big * 0.30;
+    const fonts = this._fontFor(big, small);
+    const cx = w / 2;
+    const cy = h * 0.40;
+
+    o.font = fonts.big;
+    if ('letterSpacing' in o) o.letterSpacing = fonts.bigGap;
+    o.fillText('HappySoul', cx, cy);
+
+    o.font = fonts.small;
+    if ('letterSpacing' in o) o.letterSpacing = fonts.smallGap;
+    o.fillText('I L L U S T R A T E', cx, cy + big * 0.62);
+    if ('letterSpacing' in o) o.letterSpacing = '0em';
+
+    const data = o.getImageData(0, 0, w, h).data;
+    const step = Math.max(2, Math.round((this.props && this.props.density) || 3));
+    const targets = this._sampleTargets(data, w, h, step);
+
+    const old = this.particles || [];
+    const ps = [];
+    const n = targets.length / 2;
+    for (let i = 0; i < n; i++) {
+      const tx = targets[i * 2], ty = targets[i * 2 + 1];
+      let p = old[i];
+      if (!p) {
+        p = {
+          x: Math.random() * w, y: Math.random() * h, vx: 0, vy: 0,
+          s: 0.75 + Math.random() * 1.5,
+          al: 0.4 + Math.random() * 0.6,
+          ph: Math.random() * 6.283, ph2: Math.random() * 6.283,
+          amp: 0.6 + Math.random() * 1.4, spd: 0.5 + Math.random() * 0.9
+        };
+      }
+      p.tx = tx; p.ty = ty;
+      ps.push(p);
+    }
+    this.particles = ps;
+    if (replay) {
+      this._applyEntrance(ps);
+      this._entranceStart = performance.now();
+    } else {
+      for (let i = 0; i < ps.length; i++) { const p = ps[i]; if (p.reveal === undefined) { p.x0 = p.x; p.y0 = p.y; p.delay = 0; p.fade = 1; } p.reveal = 1; }
+      this._entranceStart = performance.now() - 100000;
+    }
+  }
+
+  _loop = () => {
+    this.raf = requestAnimationFrame(this._loop);
+    const now = performance.now();
+    const t = now * 0.001;
+    this._drift(t);
+    const ctx = this.ctx; if (!ctx) return;
+    const w = this.w, h = this.h;
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = this.state.dark ? '#ecebe7' : '#16150e';
+    const mx = this.mouse.x, my = this.mouse.y;
+    const R = (this.props && this.props.repel) || 95;
+    const R2 = R * R;
+    const fx = (this.props && this.props.hoverEffect) || 'Repousser';
+    const mode = (this.props && this.props.entrance) || 'Convergence';
+    const since = now - (this._entranceStart || 0);
+    const alphaPhase = (mode === 'Fondu' || mode === 'Stylo') && since < (this._entranceEnd || 1900);
+    const ps = this.particles;
+    for (let i = 0; i < ps.length; i++) {
+      const p = ps[i];
+      if (since < p.delay) { p.x = p.x0; p.y = p.y0; p.reveal = 0; continue; }
+      p.reveal = p.fade > 1 ? Math.min(1, (since - p.delay) / p.fade) : 1;
+      const dx = p.x - mx, dy = p.y - my;
+      const d2 = dx * dx + dy * dy;
+      if (d2 < R2 && fx !== 'Aucun') {
+        const d = Math.sqrt(d2) || 1;
+        const f = (R - d) / R;
+        const ux = dx / d, uy = dy / d;
+        if (fx === 'Repousser') {
+          p.vx += ux * f * 5.5; p.vy += uy * f * 5.5;
+        } else if (fx === 'Attirer') {
+          p.vx -= ux * f * 4.2; p.vy -= uy * f * 4.2;
+        } else if (fx === 'Tourbillon') {
+          p.vx += (-uy * f * 5.5) + ux * f * 1.2; p.vy += (ux * f * 5.5) + uy * f * 1.2;
+        } else if (fx === 'Dispersion') {
+          p.vx += ux * f * 9 + (Math.random() - 0.5) * f * 7;
+          p.vy += uy * f * 9 + (Math.random() - 0.5) * f * 7;
+        }
+      }
+      // micro-mouvement organique autour de la cible
+      const ox = Math.sin(t * p.spd + p.ph) * p.amp;
+      const oy = Math.cos(t * p.spd * 0.85 + p.ph2) * p.amp;
+      p.vx += ((p.tx + ox) - p.x) * 0.022;
+      p.vy += ((p.ty + oy) - p.y) * 0.022;
+      p.vx *= 0.84;
+      p.vy *= 0.84;
+      p.x += p.vx;
+      p.y += p.vy;
+    }
+    // passe de dessin selon le type de points + révélation à l'apparition
+    const style = (this.props && this.props.dotStyle) || 'Carré';
+    const TAU = Math.PI * 2;
+    const radOf = (p) => style === 'Varié' ? p.s * 0.95 : style === 'Encre' ? p.s * 0.62 : 0.95 + p.s * 0.18;
+    if (style === 'Encre' || alphaPhase) {
+      // tracé par point (opacité variable : encre et/ou fondu d'apparition)
+      for (let i = 0; i < ps.length; i++) {
+        const p = ps[i];
+        if (p.reveal <= 0) continue;
+        ctx.globalAlpha = (style === 'Encre' ? p.al : 1) * p.reveal;
+        if (style === 'Carré') { ctx.fillRect(p.x, p.y, p.s, p.s); }
+        else { const r = radOf(p); ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, TAU); ctx.fill(); }
+      }
+      ctx.globalAlpha = 1;
+    } else if (style === 'Carré') {
+      for (let i = 0; i < ps.length; i++) { const p = ps[i]; if (p.reveal <= 0) continue; ctx.fillRect(p.x, p.y, p.s, p.s); }
+    } else {
+      // Rond / Varié — un seul tracé, un seul remplissage
+      ctx.beginPath();
+      for (let i = 0; i < ps.length; i++) {
+        const p = ps[i];
+        if (p.reveal <= 0) continue;
+        const r = radOf(p);
+        ctx.moveTo(p.x + r, p.y);
+        ctx.arc(p.x, p.y, r, 0, TAU);
+      }
+      ctx.fill();
+    }
+    this._drawTrail(now, TAU);
+  };
+
+  _drawTrail(now, TAU) {
+    const tctx = this.trailCtx; if (!tctx) return;
+    const vw = window.innerWidth, vh = window.innerHeight;
+    tctx.clearRect(0, 0, vw, vh);
+    const tr = this._trail; if (!tr || !tr.length) return;
+    const life = ((this.props && this.props.trailLife) || 5) * 1000;
+    tctx.fillStyle = this.state.dark ? '#ecebe7' : '#16150e';
+    for (let i = tr.length - 1; i >= 0; i--) {
+      const p = tr[i];
+      const age = now - p.born;
+      if (age >= life) { tr.splice(i, 1); continue; }
+      const k = age / life;
+      tctx.globalAlpha = Math.min(1, 2 * (1 - k));
+      tctx.beginPath();
+      tctx.arc(p.x, p.y, p.s, 0, TAU);
+      tctx.fill();
+    }
+    tctx.globalAlpha = 1;
+  }
+
+  _drift(t) {
+    const defs = this._hillDefs; if (!defs) return;
+    const sy = this.scrollY || 0;
+    for (let i = 0; i < defs.length; i++) {
+      const d = defs[i]; const el = d.el; if (!el) continue;
+      const off = (t * d.sx) % d.P;          // défilement latéral infini (seamless: P multiple de 6)
+      const py = sy * d.par;                  // léger parallax vertical au scroll
+      el.style.backgroundPosition = (-off).toFixed(1) + 'px ' + py.toFixed(1) + 'px, ' + (-off + 3).toFixed(1) + 'px ' + (py + 3).toFixed(1) + 'px';
+      el.style.webkitMaskPosition = (-off).toFixed(1) + 'px 100%';
+      el.style.maskPosition = (-off).toFixed(1) + 'px 100%';
+    }
+  }
+
+  toggleTheme = () => this.setState(s => { const dark = !s.dark; try { localStorage.setItem('hs-theme', dark ? 'dark' : 'light'); } catch (e) {} return { dark }; });
+  toggleTrail = () => this.setState(s => { const trailOn = !s.trailOn; try { localStorage.setItem('hs-trail', trailOn ? '1' : '0'); } catch (e) {} if (!trailOn && this._trail) this._trail.length = 0; return { trailOn }; });
+  toggleMenu = () => this.setState(s => ({ menuOpen: !s.menuOpen }));
+
+  renderVals() {
+    const dark = this.state.dark;
+    const bg = dark ? '#0a0a0b' : '#f4f3ef';
+    const fg = dark ? '#ecebe7' : '#16150e';
+    const tOn = this.state.trailOn;
+    return {
+      canvasRef: this.canvasRef,
+      trailRef: this.trailRef,
+      backRef: this.backRef,
+      midRef: this.midRef,
+      frontRef: this.frontRef,
+      toggleTheme: this.toggleTheme,
+      toggleTrail: this.toggleTrail,
+      toggleMenu: this.toggleMenu,
+      menuClass: this.state.menuOpen ? 'open' : '',
+      trailBg: tOn ? fg : 'transparent',
+      trailFg: tOn ? bg : fg,
+      trailTitle: tOn ? 'Désactiver les points au curseur' : 'Activer les points au curseur',
+      bg: dark ? '#0a0a0b' : '#f4f3ef',
+      fg: dark ? '#ecebe7' : '#16150e',
+      hb: dark ? '#1f1f24' : '#9b998f',
+      hm: dark ? '#313137' : '#b6b4ab',
+      hf: dark ? '#4f4f58' : '#d0cec6'
+    };
+  }
+}
+</script>
+</body>
+</html>

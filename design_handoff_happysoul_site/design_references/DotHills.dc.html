@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div aria-hidden="true" style="position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;">
+  <div ref="{{ backRef }}" style="position:absolute;left:0;right:0;bottom:0;height:36vh;visibility:hidden;background-image:radial-gradient(circle, currentColor 1.5px, transparent 2.1px),radial-gradient(circle, currentColor 1.5px, transparent 2.1px);background-size:6px 6px,6px 6px;background-position:0 0,3px 3px;opacity:1;"></div>
+  <div ref="{{ midRef }}" style="position:absolute;left:0;right:0;bottom:0;height:28vh;visibility:hidden;background-image:radial-gradient(circle, currentColor 1.5px, transparent 2.1px),radial-gradient(circle, currentColor 1.5px, transparent 2.1px);background-size:6px 6px,6px 6px;background-position:0 0,3px 3px;opacity:1;"></div>
+  <div ref="{{ frontRef }}" style="position:absolute;left:0;right:0;bottom:0;height:21vh;visibility:hidden;background-image:radial-gradient(circle, currentColor 1.5px, transparent 2.1px),radial-gradient(circle, currentColor 1.5px, transparent 2.1px);background-size:6px 6px,6px 6px;background-position:0 0,3px 3px;opacity:1;"></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:&quot;100%&quot;},&quot;dark&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  backRef = React.createRef();
+  midRef = React.createRef();
+  frontRef = React.createRef();
+
+  componentDidMount() {
+    this.scrollY = 0;
+    this._buildHills();
+    this._applyTheme();
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    this.raf = requestAnimationFrame(this._loop);
+  }
+
+  componentDidUpdate(prev) {
+    if (!prev || prev.dark !== this.props.dark) this._applyTheme();
+  }
+
+  componentWillUnmount() {
+    cancelAnimationFrame(this.raf);
+    window.removeEventListener('scroll', this._onScroll);
+  }
+
+  _onScroll = () => {
+    this.scrollY = window.scrollY || document.documentElement.scrollTop || 0;
+  };
+
+  _waveMask(P, base, a1, k1, a2, k2, ph) {
+    const TAU = Math.PI * 2;
+    let d = '';
+    for (let x = 0; x <= P; x += 6) {
+      const y = base - a1 * Math.sin(TAU * k1 * x / P) - a2 * Math.sin(TAU * k2 * x / P + ph);
+      d += (x === 0 ? 'M' : 'L') + x.toFixed(1) + ',' + y.toFixed(2) + ' ';
+    }
+    d += 'L' + P + ',100 L0,100 Z';
+    const svg = "<svg xmlns='http://www.w3.org/2000/svg' width='" + P + "' height='100' viewBox='0 0 " + P + " 100' preserveAspectRatio='none'><path d='" + d + "' fill='#000'/></svg>";
+    return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+  }
+
+  _buildHills() {
+    this._defs = [
+      { el: this.frontRef.current, P: 522, base: 54, a1: 9,  k1: 1, a2: 5, k2: 2, ph: 0.6, sx: 17, par: 0.13 },
+      { el: this.midRef.current,   P: 678, base: 42, a1: 13, k1: 1, a2: 6, k2: 2, ph: 2.1, sx: 10, par: 0.08 },
+      { el: this.backRef.current,  P: 858, base: 30, a1: 16, k1: 1, a2: 7, k2: 3, ph: 4.0, sx: 5.5, par: 0.045 }
+    ];
+    this._defs.forEach(d => {
+      const el = d.el; if (!el) return;
+      const url = this._waveMask(d.P, d.base, d.a1, d.k1, d.a2, d.k2, d.ph);
+      el.style.webkitMaskImage = url;
+      el.style.maskImage = url;
+      el.style.webkitMaskRepeat = 'repeat-x';
+      el.style.maskRepeat = 'repeat-x';
+      el.style.webkitMaskSize = d.P + 'px 100%';
+      el.style.maskSize = d.P + 'px 100%';
+      el.style.webkitMaskPosition = '0px 100%';
+      el.style.maskPosition = '0px 100%';
+      el.style.visibility = 'visible';
+    });
+  }
+
+  _applyTheme() {
+    const dark = !!this.props.dark;
+    const bg = dark ? '#0a0a0b' : '#f4f3ef';
+    const cols = dark ? ['#4f4f58', '#313137', '#1f1f24'] : ['#d0cec6', '#b6b4ab', '#9b998f'];
+    const f = this.frontRef.current, m = this.midRef.current, b = this.backRef.current;
+    if (f) { f.style.color = cols[0]; f.style.backgroundColor = bg; }
+    if (m) { m.style.color = cols[1]; m.style.backgroundColor = bg; }
+    if (b) { b.style.color = cols[2]; b.style.backgroundColor = bg; }
+  }
+
+  _loop = () => {
+    this.raf = requestAnimationFrame(this._loop);
+    const defs = this._defs; if (!defs) return;
+    const t = performance.now() * 0.001;
+    const sy = this.scrollY || 0;
+    for (let i = 0; i < defs.length; i++) {
+      const d = defs[i]; const el = d.el; if (!el) continue;
+      const off = (t * d.sx) % d.P;
+      const py = sy * d.par;
+      el.style.backgroundPosition = (-off).toFixed(1) + 'px ' + py.toFixed(1) + 'px, ' + (-off + 3).toFixed(1) + 'px ' + (py + 3).toFixed(1) + 'px';
+      el.style.webkitMaskPosition = (-off).toFixed(1) + 'px 100%';
+      el.style.maskPosition = (-off).toFixed(1) + 'px 100%';
+    }
+  };
+
+  renderVals() {
+    return { backRef: this.backRef, midRef: this.midRef, frontRef: this.frontRef };
+  }
+}
+</script>
+</body>
+</html>

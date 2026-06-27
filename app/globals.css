@@ -1,0 +1,225 @@
+/* ── Reset ─────────────────────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+/* Tokens de thème posés sur <html> par le script anti-flash (pré-paint).
+   bg/fg viennent de ces variables → pas de flash, pas de mismatch SSR. */
+html[data-theme='light'],
+html:not([data-theme]) {
+  --hs-bg: #f4f3ef;
+  --hs-fg: #16150e;
+}
+html[data-theme='dark'] {
+  --hs-bg: #0a0a0b;
+  --hs-fg: #ecebe7;
+}
+html {
+  background: var(--hs-bg);
+  color: var(--hs-fg);
+}
+
+body {
+  font-family: var(--font-archivo), system-ui, sans-serif;
+}
+a {
+  color: inherit;
+}
+
+/* Champs de formulaire héritent de la police Archivo */
+input,
+textarea,
+select {
+  font-family: var(--font-archivo), system-ui, sans-serif;
+}
+::placeholder {
+  color: currentColor;
+  opacity: 0.4;
+}
+
+/* ── Keyframes ─────────────────────────────────────────────────────────── */
+@keyframes hs-scroll {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+@keyframes hsMenuSlide {
+  from {
+    transform: translateX(34px);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes hsMenuItem {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 0.8;
+    transform: translateX(0);
+  }
+}
+@keyframes drawerIn {
+  from {
+    transform: translateX(72px);
+    opacity: 0.6;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* ── Survols / focus (impossibles en style inline) ─────────────────────── */
+/* CTA pilule contour du hero : swap vers les couleurs du thème */
+.hs-pill-swap {
+  transition: background 0.35s ease, color 0.35s ease;
+}
+.hs-pill-swap:hover {
+  background: var(--hs-fg);
+  color: var(--hs-bg);
+}
+/* CTA pilule plein : hover opacity .82 */
+.hs-pill-fill {
+  transition: opacity 0.3s ease;
+}
+.hs-pill-fill:hover {
+  opacity: 0.82;
+}
+/* Œuvre de la grille galerie */
+.hs-work {
+  transition: opacity 0.3s ease;
+}
+.hs-work:hover {
+  opacity: 0.85;
+}
+/* Champs : bordure → currentColor au focus */
+.hs-field:focus {
+  border-bottom-color: currentColor;
+}
+.hs-textarea:focus {
+  border-color: currentColor;
+}
+
+/* ── Navigation + menu hamburger (classes globales, comme la maquette) ──── */
+.nav-burger {
+  display: none;
+}
+@media (max-width: 780px) {
+  .site-nav.nav-home {
+    padding: 18px 22px !important;
+  }
+  .site-nav.nav-sub {
+    padding: 16px 20px !important;
+  }
+  .brand {
+    font-size: 18px !important;
+  }
+  .trail-btn {
+    display: none !important;
+  }
+  .sec-pad {
+    padding-left: 22px !important;
+    padding-right: 22px !important;
+  }
+  .sec-galerie {
+    padding-top: 96px !important;
+  }
+  .sec-about {
+    padding-top: 60px !important;
+    padding-bottom: 80px !important;
+  }
+  .page-main {
+    padding-left: 22px !important;
+    padding-right: 22px !important;
+    padding-top: 88px !important;
+  }
+  .gal-drawer {
+    width: min(420px, 100vw) !important;
+  }
+}
+@media (max-width: 700px) {
+  .nav-burger {
+    display: flex !important;
+  }
+  .nav-links {
+    position: absolute !important;
+    top: calc(100% + 16px) !important;
+    right: 0 !important;
+    flex-direction: column !important;
+    align-items: flex-end !important;
+    gap: 0 !important;
+    background: transparent !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    display: none !important;
+  }
+  .nav-links.open {
+    display: flex !important;
+    animation: hsMenuSlide 0.85s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+  }
+  .nav-links a {
+    font-size: 13px !important;
+    letter-spacing: 0.16em !important;
+    white-space: nowrap;
+    padding: 11px 2px !important;
+    border-bottom: 1px dotted color-mix(in srgb, var(--hs-fg) 38%, transparent) !important;
+  }
+  .nav-links a:last-child {
+    border-bottom: none !important;
+  }
+  .nav-links.open a {
+    animation: hsMenuItem 0.6s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+  }
+  .nav-links.open a:nth-child(1) {
+    animation-delay: 0.12s !important;
+  }
+  .nav-links.open a:nth-child(2) {
+    animation-delay: 0.3s !important;
+  }
+  .nav-links.open a:nth-child(3) {
+    animation-delay: 0.48s !important;
+  }
+}
+
+/* Indicateur « Défiler » masqué sur écrans bas */
+@media (max-height: 640px) {
+  .hs-cue {
+    display: none !important;
+  }
+}
+
+/* ── prefers-reduced-motion : coupe animations + transitions ───────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{margin:0;padding:0;}
+  ::placeholder{color:currentColor;opacity:.4;}
+  input,textarea,select{font-family:'Archivo',system-ui,sans-serif;}
+  @keyframes hsMenuSlide{from{transform:translateX(34px);}to{transform:translateX(0);}}
+  @keyframes hsMenuItem{from{opacity:0;transform:translateX(18px);}to{opacity:.8;transform:translateX(0);}}
+  .nav-burger{ display:none; }
+  @media (max-width:780px){
+    .site-nav{ padding:16px 20px !important; }
+    .brand{ font-size:18px !important; }
+    .page-main{ padding-left:22px !important; padding-right:22px !important; padding-top:88px !important; }
+  }
+  @media (max-width:700px){
+    .nav-burger{ display:flex !important; }
+    .nav-links{ position:absolute !important; top:calc(100% + 16px) !important; right:0 !important; flex-direction:column !important; align-items:flex-end !important; gap:0 !important; background:transparent !important; padding:0 !important; border:none !important; box-shadow:none !important; display:none !important; }
+    .nav-links.open{ display:flex !important; animation:hsMenuSlide .85s cubic-bezier(.22,1,.36,1) both !important; }
+    .nav-links a{ font-size:13px !important; letter-spacing:.16em !important; white-space:nowrap; padding:11px 2px !important; border-bottom:1px dotted color-mix(in srgb, var(--hs-fg) 38%, transparent) !important; }
+    .nav-links a:last-child{ border-bottom:none !important; }
+    .nav-links.open a{ animation:hsMenuItem .6s cubic-bezier(.22,1,.36,1) both !important; }
+    .nav-links.open a:nth-child(1){ animation-delay:.12s !important; }
+    .nav-links.open a:nth-child(2){ animation-delay:.3s !important; }
+    .nav-links.open a:nth-child(3){ animation-delay:.48s !important; }
+  }
+</style>
+</helmet>
+<div style="position:relative;min-height:100vh;display:flex;flex-direction:column;background:{{ bg }};color:{{ fg }};--hs-bg:{{ bg }};--hs-fg:{{ fg }};transition:background .7s ease,color .7s ease;font-family:'Archivo',system-ui,sans-serif;overflow-x:hidden;">
+
+  <dc-import name="DotHills" dark="{{ dark }}" hint-size="100%,100%"></dc-import>
+
+  <nav class="site-nav" style="position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:22px 40px;background:{{ bg }};border-bottom:1px solid;border-color:color-mix(in srgb,currentColor 12%,transparent);">
+    <a href="HappySoul%20Illustrate.dc.html" class="brand" style="font-family:'Playfair Display',serif;font-weight:700;font-size:21px;letter-spacing:.02em;color:inherit;text-decoration:none;">HappySoul</a>
+    <div class="nav-actions" style="position:relative;display:flex;align-items:center;gap:20px;">
+      <div class="nav-links {{ menuClass }}" style="display:flex;align-items:center;gap:34px;">
+        <a href="Galerie.dc.html" style="font-size:12px;text-transform:uppercase;letter-spacing:.18em;color:inherit;text-decoration:none;opacity:.6;">Galerie</a>
+        <a href="A-propos.dc.html" style="font-size:12px;text-transform:uppercase;letter-spacing:.18em;color:inherit;text-decoration:none;opacity:.6;">À propos</a>
+        <a href="Contact.dc.html" style="font-size:12px;text-transform:uppercase;letter-spacing:.18em;color:inherit;text-decoration:none;opacity:1;border-bottom:1px solid currentColor;padding-bottom:3px;">Contact</a>
+      </div>
+      <button onClick="{{ toggleTheme }}" title="Changer de thème" class="nav-toggle" style="width:38px;height:38px;border-radius:50%;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:.85;">
+        <span style="width:15px;height:15px;border-radius:50%;border:1px solid currentColor;background:linear-gradient(90deg,currentColor 0 50%,transparent 50% 100%);"></span>
+      </button>
+      <button onClick="{{ toggleMenu }}" title="Menu" class="nav-burger" style="width:38px;height:38px;border:none;background:transparent;color:inherit;cursor:pointer;align-items:center;justify-content:center;opacity:.8;">
+        <svg width="20" height="14" viewBox="0 0 20 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="1" y1="1.5" x2="19" y2="1.5"/><line x1="1" y1="7" x2="19" y2="7"/><line x1="1" y1="12.5" x2="19" y2="12.5"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <main class="page-main" style="position:relative;z-index:1;flex:1;width:100%;max-width:1080px;margin:0 auto;padding:104px 40px 100px;">
+    <header style="margin-bottom:60px;max-width:640px;">
+      <p style="font-size:12px;text-transform:uppercase;letter-spacing:.3em;opacity:.5;margin-bottom:18px;">Contact</p>
+      <h1 style="font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(44px,7vw,82px);line-height:1.02;">Écrivons-<br>nous</h1>
+    </header>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:60px;align-items:start;">
+
+      <aside>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:23px;line-height:1.45;margin-bottom:34px;">Une commande, une question, une collaboration&nbsp;? Parlez-moi de votre projet — je réponds sous 48&nbsp;heures.</p>
+        <div style="display:flex;flex-direction:column;gap:24px;">
+          <div>
+            <p style="font-size:11px;text-transform:uppercase;letter-spacing:.2em;opacity:.5;margin-bottom:7px;">Email</p>
+            <a href="mailto:bonjour@happysoul.art" style="color:inherit;text-decoration:none;font-size:17px;border-bottom:1px solid color-mix(in srgb,currentColor 40%,transparent);padding-bottom:2px;">bonjour@happysoul.art</a>
+          </div>
+          <div>
+            <p style="font-size:11px;text-transform:uppercase;letter-spacing:.2em;opacity:.5;margin-bottom:7px;">Instagram</p>
+            <a href="#" style="color:inherit;text-decoration:none;font-size:17px;border-bottom:1px solid color-mix(in srgb,currentColor 40%,transparent);padding-bottom:2px;">@happysoul.ink</a>
+          </div>
+          <div>
+            <p style="font-size:11px;text-transform:uppercase;letter-spacing:.2em;opacity:.5;margin-bottom:7px;">Atelier</p>
+            <p style="font-size:17px;">Lyon, France · sur rendez-vous</p>
+          </div>
+          <div>
+            <p style="font-size:11px;text-transform:uppercase;letter-spacing:.2em;opacity:.5;margin-bottom:7px;">Délais commande</p>
+            <p style="font-size:17px;">2 à 4 semaines selon le format</p>
+          </div>
+        </div>
+      </aside>
+
+      <div>
+        <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+          <form onSubmit="{{ onSubmit }}" style="display:flex;flex-direction:column;gap:24px;">
+            <label style="display:flex;flex-direction:column;gap:8px;">
+              <span style="font-size:11px;text-transform:uppercase;letter-spacing:.2em;opacity:.6;">Nom</span>
+              <input type="text" value="{{ name }}" onChange="{{ onName }}" placeholder="Votre nom" style="background:transparent;border:none;border-bottom:1px solid color-mix(in srgb,currentColor 35%,transparent);padding:8px 2px;font-size:16px;color:inherit;outline:none;" style-focus="border-bottom-color:currentColor" />
+              <span style="font-size:12px;color:#c0563f;min-height:14px;">{{ errName }}</span>
+            </label>
+            <label style="display:flex;flex-direction:column;gap:8px;">
+              <span style="font-size:11px;text-transform:uppercase;letter-spacing:.2em;opacity:.6;">Email</span>
+              <input type="email" value="{{ email }}" onChange="{{ onEmail }}" placeholder="vous@exemple.com" style="background:transparent;border:none;border-bottom:1px solid color-mix(in srgb,currentColor 35%,transparent);padding:8px 2px;font-size:16px;color:inherit;outline:none;" style-focus="border-bottom-color:currentColor" />
+              <span style="font-size:12px;color:#c0563f;min-height:14px;">{{ errEmail }}</span>
+            </label>
+            <label style="display:flex;flex-direction:column;gap:8px;">
+              <span style="font-size:11px;text-transform:uppercase;letter-spacing:.2em;opacity:.6;">Sujet</span>
+              <select value="{{ subject }}" onChange="{{ onSubject }}" style="background:transparent;border:none;border-bottom:1px solid color-mix(in srgb,currentColor 35%,transparent);padding:8px 2px;font-size:16px;color:inherit;outline:none;cursor:pointer;">
+                <option style="color:#16150e;">Commande personnalisée</option>
+                <option style="color:#16150e;">Question</option>
+                <option style="color:#16150e;">Collaboration</option>
+                <option style="color:#16150e;">Autre</option>
+              </select>
+            </label>
+            <label style="display:flex;flex-direction:column;gap:8px;">
+              <span style="font-size:11px;text-transform:uppercase;letter-spacing:.2em;opacity:.6;">Message</span>
+              <textarea value="{{ message }}" onChange="{{ onMessage }}" rows="5" placeholder="Décrivez votre projet, le format, l'échéance…" style="background:transparent;border:1px solid color-mix(in srgb,currentColor 35%,transparent);border-radius:4px;padding:12px;font-size:16px;color:inherit;outline:none;resize:vertical;" style-focus="border-color:currentColor"></textarea>
+              <span style="font-size:12px;color:#c0563f;min-height:14px;">{{ errMessage }}</span>
+            </label>
+            <button type="submit" style="align-self:flex-start;padding:15px 40px;border:none;border-radius:40px;font-size:12px;text-transform:uppercase;letter-spacing:.2em;cursor:pointer;background:{{ fg }};color:{{ bg }};transition:opacity .3s ease;" style-hover="opacity:.82;">Envoyer</button>
+          </form>
+        </sc-if>
+        <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+          <div style="border:1px solid color-mix(in srgb,currentColor 25%,transparent);border-radius:6px;padding:46px 36px;text-align:center;">
+            <p style="font-family:'Playfair Display',serif;font-size:28px;margin-bottom:14px;">Merci, {{ sentName }} !</p>
+            <p style="font-size:15px;line-height:1.7;opacity:.75;">Votre message est bien parti. Je vous réponds très vite, point par point.</p>
+            <button onClick="{{ onReset }}" style="margin-top:26px;padding:12px 30px;border:1px solid currentColor;border-radius:40px;background:transparent;color:inherit;font-size:11px;text-transform:uppercase;letter-spacing:.18em;cursor:pointer;">Nouveau message</button>
+          </div>
+        </sc-if>
+      </div>
+
+    </div>
+  </main>
+
+  <footer style="position:relative;z-index:1;border-top:1px solid;border-color:color-mix(in srgb,currentColor 16%,transparent);padding:30px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;letter-spacing:.08em;opacity:.6;">
+    <span style="font-family:'Playfair Display',serif;">HappySoul Illustrate — Illustration au pointillé</span>
+    <span>© 2026</span>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    dark: (() => { try { return localStorage.getItem('hs-theme') === 'dark'; } catch (e) { return false; } })(),
+    name: '', email: '', subject: 'Commande personnalisée', message: '',
+    errors: {}, sent: false, sentName: '', menuOpen: false
+  };
+
+  toggleTheme = () => this.setState(s => { const dark = !s.dark; try { localStorage.setItem('hs-theme', dark ? 'dark' : 'light'); } catch (e) {} return { dark }; });
+  toggleMenu = () => this.setState(s => ({ menuOpen: !s.menuOpen }));
+
+  _set = (k) => (e) => this.setState({ [k]: e.target.value });
+
+  onSubmit = (e) => {
+    e.preventDefault();
+    const errors = {};
+    if (!this.state.name.trim()) errors.name = 'Indiquez votre nom.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.state.email)) errors.email = 'Email invalide.';
+    if (this.state.message.trim().length < 10) errors.message = 'Quelques mots de plus, s.v.p.';
+    if (Object.keys(errors).length) { this.setState({ errors }); return; }
+    this.setState({ sent: true, sentName: this.state.name.trim(), errors: {} });
+  };
+
+  onReset = () => this.setState({ name: '', email: '', subject: 'Commande personnalisée', message: '', errors: {}, sent: false });
+
+  renderVals() {
+    const dark = this.state.dark;
+    const er = this.state.errors;
+    return {
+      dark,
+      bg: dark ? '#0a0a0b' : '#f4f3ef',
+      fg: dark ? '#ecebe7' : '#16150e',
+      toggleTheme: this.toggleTheme,
+      toggleMenu: this.toggleMenu,
+      menuClass: this.state.menuOpen ? 'open' : '',
+      name: this.state.name, email: this.state.email, subject: this.state.subject, message: this.state.message,
+      onName: this._set('name'), onEmail: this._set('email'), onSubject: this._set('subject'), onMessage: this._set('message'),
+      onSubmit: this.onSubmit, onReset: this.onReset,
+      errName: er.name || '', errEmail: er.email || '', errMessage: er.message || '',
+      sent: this.state.sent, notSent: !this.state.sent, sentName: this.state.sentName
+    };
+  }
+}
+</script>
+</body>
+</html>

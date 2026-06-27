@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="image-slot.js"></script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{margin:0;padding:0;}
+  image-slot{display:block;}
+  @keyframes hsMenuSlide{from{transform:translateX(34px);}to{transform:translateX(0);}}
+  @keyframes hsMenuItem{from{opacity:0;transform:translateX(18px);}to{opacity:.8;transform:translateX(0);}}
+  .nav-burger{ display:none; }
+  @media (max-width:780px){
+    .site-nav{ padding:16px 20px !important; }
+    .brand{ font-size:18px !important; }
+    .page-main{ padding-left:22px !important; padding-right:22px !important; padding-top:88px !important; }
+  }
+  @media (max-width:700px){
+    .nav-burger{ display:flex !important; }
+    .nav-links{ position:absolute !important; top:calc(100% + 16px) !important; right:0 !important; flex-direction:column !important; align-items:flex-end !important; gap:0 !important; background:transparent !important; padding:0 !important; border:none !important; box-shadow:none !important; display:none !important; }
+    .nav-links.open{ display:flex !important; animation:hsMenuSlide .85s cubic-bezier(.22,1,.36,1) both !important; }
+    .nav-links a{ font-size:13px !important; letter-spacing:.16em !important; white-space:nowrap; padding:11px 2px !important; border-bottom:1px dotted color-mix(in srgb, var(--hs-fg) 38%, transparent) !important; }
+    .nav-links a:last-child{ border-bottom:none !important; }
+    .nav-links.open a{ animation:hsMenuItem .6s cubic-bezier(.22,1,.36,1) both !important; }
+    .nav-links.open a:nth-child(1){ animation-delay:.12s !important; }
+    .nav-links.open a:nth-child(2){ animation-delay:.3s !important; }
+    .nav-links.open a:nth-child(3){ animation-delay:.48s !important; }
+  }
+</style>
+</helmet>
+<div style="position:relative;min-height:100vh;display:flex;flex-direction:column;background:{{ bg }};color:{{ fg }};--hs-bg:{{ bg }};--hs-fg:{{ fg }};transition:background .7s ease,color .7s ease;font-family:'Archivo',system-ui,sans-serif;overflow-x:hidden;">
+
+  <dc-import name="DotHills" dark="{{ dark }}" hint-size="100%,100%"></dc-import>
+
+  <nav class="site-nav" style="position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:22px 40px;background:{{ bg }};border-bottom:1px solid;border-color:color-mix(in srgb,currentColor 12%,transparent);">
+    <a href="HappySoul%20Illustrate.dc.html" class="brand" style="font-family:'Playfair Display',serif;font-weight:700;font-size:21px;letter-spacing:.02em;color:inherit;text-decoration:none;">HappySoul</a>
+    <div class="nav-actions" style="position:relative;display:flex;align-items:center;gap:20px;">
+      <div class="nav-links {{ menuClass }}" style="display:flex;align-items:center;gap:34px;">
+        <a href="Galerie.dc.html" style="font-size:12px;text-transform:uppercase;letter-spacing:.18em;color:inherit;text-decoration:none;opacity:.6;">Galerie</a>
+        <a href="A-propos.dc.html" style="font-size:12px;text-transform:uppercase;letter-spacing:.18em;color:inherit;text-decoration:none;opacity:1;border-bottom:1px solid currentColor;padding-bottom:3px;">À propos</a>
+        <a href="Contact.dc.html" style="font-size:12px;text-transform:uppercase;letter-spacing:.18em;color:inherit;text-decoration:none;opacity:.6;">Contact</a>
+      </div>
+      <button onClick="{{ toggleTheme }}" title="Changer de thème" class="nav-toggle" style="width:38px;height:38px;border-radius:50%;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:.85;">
+        <span style="width:15px;height:15px;border-radius:50%;border:1px solid currentColor;background:linear-gradient(90deg,currentColor 0 50%,transparent 50% 100%);"></span>
+      </button>
+      <button onClick="{{ toggleMenu }}" title="Menu" class="nav-burger" style="width:38px;height:38px;border:none;background:transparent;color:inherit;cursor:pointer;align-items:center;justify-content:center;opacity:.8;">
+        <svg width="20" height="14" viewBox="0 0 20 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="1" y1="1.5" x2="19" y2="1.5"/><line x1="1" y1="7" x2="19" y2="7"/><line x1="1" y1="12.5" x2="19" y2="12.5"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <main class="page-main" style="position:relative;z-index:1;flex:1;width:100%;max-width:1080px;margin:0 auto;padding:104px 40px 100px;">
+    <header style="margin-bottom:60px;max-width:640px;">
+      <p style="font-size:12px;text-transform:uppercase;letter-spacing:.3em;opacity:.5;margin-bottom:18px;">L'artiste</p>
+      <h1 style="font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(44px,7vw,82px);line-height:1.02;">Derrière<br>les points</h1>
+    </header>
+
+    <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:54px;align-items:start;margin-bottom:96px;">
+      <image-slot id="about-portrait" style="width:100%;aspect-ratio:4 / 5;" shape="rounded" radius="4" placeholder="Portrait de l'artiste"></image-slot>
+      <div>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:27px;line-height:1.4;margin-bottom:24px;">Je suis HappySoul, illustratrice au pointillé. Je travaille à l'encre, un point à la fois, jusqu'à ce qu'une image émerge de la densité.</p>
+        <p style="font-size:15px;line-height:1.8;opacity:.78;margin-bottom:18px;">Le stippling est une technique de patience : pas de traits, pas d'aplats — seulement des milliers de points dont l'espacement crée l'ombre, la lumière et la matière. Une seule pièce peut demander des dizaines d'heures de travail.</p>
+        <p style="font-size:15px;line-height:1.8;opacity:.78;">Portraits, nature, animaux ou commandes personnelles : chaque sujet devient une méditation. C'est cette lenteur que je cherche à transmettre — quelque chose de fait main, de vivant, d'imparfaitement humain.</p>
+      </div>
+    </section>
+
+    <section style="margin-bottom:96px;">
+      <h2 style="font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(26px,4vw,40px);margin-bottom:40px;">La technique</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:36px;">
+        <div>
+          <span style="font-family:'Playfair Display',serif;font-size:30px;opacity:.35;">01</span>
+          <h3 style="font-size:16px;text-transform:uppercase;letter-spacing:.12em;margin:12px 0 10px;">Esquisse</h3>
+          <p style="font-size:14px;line-height:1.7;opacity:.72;">Un tracé léger pose les volumes et les zones d'ombre, sans aucune ligne définitive.</p>
+        </div>
+        <div>
+          <span style="font-family:'Playfair Display',serif;font-size:30px;opacity:.35;">02</span>
+          <h3 style="font-size:16px;text-transform:uppercase;letter-spacing:.12em;margin:12px 0 10px;">Pointillé</h3>
+          <p style="font-size:14px;line-height:1.7;opacity:.72;">Point après point, la densité construit les dégradés. Plus c'est sombre, plus les points se rapprochent.</p>
+        </div>
+        <div>
+          <span style="font-family:'Playfair Display',serif;font-size:30px;opacity:.35;">03</span>
+          <h3 style="font-size:16px;text-transform:uppercase;letter-spacing:.12em;margin:12px 0 10px;">Finitions</h3>
+          <p style="font-size:14px;line-height:1.7;opacity:.72;">Les contrastes sont affinés à la loupe, jusqu'au dernier point qui fait vibrer l'ensemble.</p>
+        </div>
+      </div>
+    </section>
+
+    <blockquote style="text-align:center;max-width:760px;margin:0 auto 90px;">
+      <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(26px,3.6vw,38px);line-height:1.4;">« Un point n'est rien. Un million de points, c'est une âme. »</p>
+    </blockquote>
+
+    <div style="text-align:center;">
+      <a href="Contact.dc.html" style="display:inline-block;padding:15px 38px;border-radius:40px;font-size:12px;text-transform:uppercase;letter-spacing:.2em;text-decoration:none;background:{{ fg }};color:{{ bg }};transition:opacity .3s ease;" style-hover="opacity:.82;">Travaillons ensemble</a>
+    </div>
+  </main>
+
+  <footer style="position:relative;z-index:1;border-top:1px solid;border-color:color-mix(in srgb,currentColor 16%,transparent);padding:30px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;letter-spacing:.08em;opacity:.6;">
+    <span style="font-family:'Playfair Display',serif;">HappySoul Illustrate — Illustration au pointillé</span>
+    <span>© 2026</span>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    dark: (() => { try { return localStorage.getItem('hs-theme') === 'dark'; } catch (e) { return false; } })(),
+    menuOpen: false
+  };
+
+  toggleTheme = () => this.setState(s => { const dark = !s.dark; try { localStorage.setItem('hs-theme', dark ? 'dark' : 'light'); } catch (e) {} return { dark }; });
+  toggleMenu = () => this.setState(s => ({ menuOpen: !s.menuOpen }));
+
+  renderVals() {
+    const dark = this.state.dark;
+    return {
+      dark,
+      bg: dark ? '#0a0a0b' : '#f4f3ef',
+      fg: dark ? '#ecebe7' : '#16150e',
+      toggleTheme: this.toggleTheme,
+      toggleMenu: this.toggleMenu,
+      menuClass: this.state.menuOpen ? 'open' : ''
+    };
+  }
+}
+</script>
+</body>
+</html>
