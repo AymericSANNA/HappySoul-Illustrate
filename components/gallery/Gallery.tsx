@@ -13,8 +13,6 @@ export function Gallery() {
   const [filter, setFilterState] = useState<Filter>('Tout');
   const [selected, setSelected] = useState<Work | null>(null);
 
-  const artFilter = dark ? 'invert(1)' : 'none';
-
   const setFilter = (name: Filter) => {
     setFilterState(name);
     // Si l'œuvre sélectionnée n'appartient plus au filtre, ferme le volet.
@@ -152,9 +150,11 @@ export function Gallery() {
                     }}
                   >
                     <ImageSlot
+                      src={w.src}
+                      alt={w.alt}
                       aspectRatio="4 / 5"
                       placeholder={w.title}
-                      filter={artFilter}
+                      className="hs-art"
                       noPointer
                       sizes="230px"
                     />
@@ -188,7 +188,7 @@ export function Gallery() {
         </div>
       </main>
 
-      {selected && <WorkDrawer work={selected} artFilter={artFilter} onClose={() => setSelected(null)} />}
+      {selected && <WorkDrawer work={selected} onClose={() => setSelected(null)} />}
     </>
   );
 }

@@ -4,11 +4,10 @@ import { ImageSlot } from '@/components/ui/ImageSlot';
 
 interface WorkDrawerProps {
   work: Work;
-  artFilter: string;
   onClose: () => void;
 }
 
-export function WorkDrawer({ work, artFilter, onClose }: WorkDrawerProps) {
+export function WorkDrawer({ work, onClose }: WorkDrawerProps) {
   return (
     <aside
       className="gal-drawer"
@@ -63,9 +62,11 @@ export function WorkDrawer({ work, artFilter, onClose }: WorkDrawerProps) {
         </div>
 
         <ImageSlot
+          src={work.src}
+          alt={work.alt}
           aspectRatio="4 / 5"
-          placeholder="Déposez l'image ici"
-          filter={artFilter}
+          placeholder={work.title}
+          className="hs-art"
           sizes="(max-width: 780px) 100vw, 420px"
         />
 

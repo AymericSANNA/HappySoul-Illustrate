@@ -115,6 +115,15 @@ select {
 .hs-work:hover {
   opacity: 0.85;
 }
+/* Filtre noir & blanc des œuvres. En thème sombre, on inverse en plus pour
+   garder l'encre blanche sur fond noir (cf. themeHint). Pilote le thème en CSS
+   pur → utilisable dans les composants serveur (aperçu d'accueil). */
+.hs-art {
+  filter: grayscale(1);
+}
+html[data-theme='dark'] .hs-art {
+  filter: grayscale(1) invert(1);
+}
 /* Champs : bordure → currentColor au focus */
 .hs-field:focus {
   border-bottom-color: currentColor;

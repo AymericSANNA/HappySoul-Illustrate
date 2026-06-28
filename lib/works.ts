@@ -1,4 +1,12 @@
-// Données de la galerie — reprises de Galerie.dc.html (WORKS / FILTERS).
+// Données de la galerie — œuvres réelles (pointillé « Illusion Seed »).
+// Images importées statiquement depuis assets/images (servies par next/image).
+
+import type { StaticImageData } from 'next/image';
+import femme from '@/assets/images/Femme.webp';
+import fraise from '@/assets/images/Fraise.webp';
+import elephant from '@/assets/images/Elephant.png';
+import dodge from '@/assets/images/Dodge.webp';
+import toad from '@/assets/images/Toad.webp';
 
 export type Category = 'Portraits' | 'Nature' | 'Animaux' | 'Commandes';
 
@@ -8,6 +16,8 @@ export interface Work {
   medium: string;
   cat: Category;
   desc: string;
+  src: StaticImageData;
+  alt: string;
 }
 
 export const FILTERS = ['Tout', 'Portraits', 'Nature', 'Animaux', 'Commandes'] as const;
@@ -19,63 +29,45 @@ export const WORKS: readonly Work[] = [
     title: 'Regard',
     medium: 'Encre · pointillé',
     cat: 'Portraits',
-    desc: 'Un portrait au regard suspendu, construit point par point sur près de deux semaines de travail.',
+    desc: 'Un portrait au regard suspendu, modelé point par point — la lumière naît de la seule densité de l’encre.',
+    src: femme,
+    alt: 'Portrait au pointillé d’une femme, le regard tourné vers le haut.',
   },
   {
     slot: 'gal-2',
-    title: 'Forêt silencieuse',
-    medium: 'Encre · A3',
+    title: 'Fraise',
+    medium: 'Encre · pointillé',
     cat: 'Nature',
-    desc: 'Une forêt brumeuse où seule la densité des points dessine la profondeur et la lumière du sous-bois.',
+    desc: 'Nature morte délicate : une fraise et sa fleur, rendues en pointillé fin du plein soleil jusqu’à l’ombre.',
+    src: fraise,
+    alt: 'Nature morte au pointillé : une fraise et une fleur.',
   },
   {
     slot: 'gal-3',
-    title: 'Le renard',
+    title: 'L’éléphant',
     medium: 'Encre · pointillé',
     cat: 'Animaux',
-    desc: 'Étude animalière : la fourrure est entièrement rendue par la variation de densité, sans aucun trait.',
+    desc: 'Étude animalière : chaque ride du cuir est construite par variation de densité, sans aucun trait.',
+    src: elephant,
+    alt: 'Portrait au pointillé de la tête d’un éléphant et de ses défenses.',
   },
   {
     slot: 'gal-4',
-    title: 'Plume',
-    medium: 'Encre · A4',
-    cat: 'Nature',
-    desc: 'Une plume isolée — un exercice de légèreté, de transparence et de contraste.',
+    title: 'Challenger',
+    medium: 'Commande · pointillé',
+    cat: 'Commandes',
+    desc: 'Commande : portrait d’une muscle car, calandre et reflets posés au pointillé jusque dans le fondu du bitume.',
+    src: dodge,
+    alt: 'Dessin au pointillé de la face avant d’une Dodge Challenger.',
   },
   {
     slot: 'gal-5',
-    title: 'Mémoire',
-    medium: 'Encre · pointillé',
-    cat: 'Portraits',
-    desc: "Portrait de mémoire, aux traits adoucis par l'estompe progressive des points.",
-  },
-  {
-    slot: 'gal-6',
-    title: 'Le hibou',
-    medium: 'Encre · A3',
-    cat: 'Animaux',
-    desc: 'Regard nocturne, plumage construit en trame serrée et contrastée.',
-  },
-  {
-    slot: 'gal-7',
-    title: 'Floraison',
-    medium: 'Encre · pointillé',
-    cat: 'Nature',
-    desc: "Composition florale, du bouton dense jusqu'à la corolle aérée.",
-  },
-  {
-    slot: 'gal-8',
-    title: 'Sur mesure I',
-    medium: 'Commande privée',
+    title: 'Toad',
+    medium: 'Commande · pointillé',
     cat: 'Commandes',
-    desc: 'Commande privée — sujet confidentiel, grand format A2 réalisé à la main.',
-  },
-  {
-    slot: 'gal-9',
-    title: 'Mains',
-    medium: 'Encre · pointillé',
-    cat: 'Portraits',
-    desc: 'Étude de mains : la peau y révèle le plus de nuances et de micro-textures.',
+    desc: 'Clin d’œil pop : un personnage à lunettes noires, entièrement construit au pointillé.',
+    src: toad,
+    alt: 'Dessin au pointillé d’un personnage coiffé d’un champignon et portant des lunettes de soleil.',
   },
 ];
 

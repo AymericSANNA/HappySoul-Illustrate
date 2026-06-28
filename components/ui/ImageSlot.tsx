@@ -1,16 +1,18 @@
-import Image from 'next/image';
+import Image, { type StaticImageData } from 'next/image';
 
 interface ImageSlotProps {
   /** Source réelle ; si absente, un placeholder est affiché. */
-  src?: string;
+  src?: string | StaticImageData;
   alt?: string;
   /** Légende du placeholder (état vide). */
   placeholder?: string;
   /** Ex. '3 / 4' (accueil) ou '4 / 5' (galerie, portrait). */
   aspectRatio?: string;
   radius?: number;
-  /** Filtre CSS (ex. 'invert(1)' en thème sombre). Appliqué SANS transition. */
+  /** Filtre CSS inline (ex. 'invert(1)'). Laisser vide pour piloter via className. */
   filter?: string;
+  /** Classe sur le conteneur (ex. 'hs-art' pour le filtre noir & blanc). */
+  className?: string;
   sizes?: string;
   /** Empêche les interactions (boutons d'œuvre). */
   noPointer?: boolean;
@@ -27,12 +29,14 @@ export function ImageSlot({
   placeholder = 'Déposez une image',
   aspectRatio = '4 / 5',
   radius = 4,
-  filter = 'none',
+  filter,
+  className,
   sizes = '(max-width: 700px) 90vw, 300px',
   noPointer = false,
 }: ImageSlotProps) {
   return (
     <div
+      className={className}
       style={{
         position: 'relative',
         width: '100%',

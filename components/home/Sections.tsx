@@ -1,5 +1,8 @@
 import Link from 'next/link';
 import { ImageSlot } from '@/components/ui/ImageSlot';
+import femme from '@/assets/images/Femme.webp';
+import fraise from '@/assets/images/Fraise.webp';
+import elephant from '@/assets/images/Elephant.png';
 
 const eyebrow: React.CSSProperties = {
   fontSize: 12,
@@ -58,9 +61,27 @@ export function GalleryPreview() {
         </Link>
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 24 }}>
-        <ImageSlot aspectRatio="3 / 4" placeholder="Œuvre 01" sizes="(max-width: 700px) 90vw, 380px" />
-        <ImageSlot aspectRatio="3 / 4" placeholder="Œuvre 02" sizes="(max-width: 700px) 90vw, 380px" />
-        <ImageSlot aspectRatio="3 / 4" placeholder="Œuvre 03" sizes="(max-width: 700px) 90vw, 380px" />
+        <ImageSlot
+          src={femme}
+          alt="Portrait au pointillé d’une femme, le regard tourné vers le haut."
+          aspectRatio="3 / 4"
+          className="hs-art"
+          sizes="(max-width: 700px) 90vw, 380px"
+        />
+        <ImageSlot
+          src={fraise}
+          alt="Nature morte au pointillé : une fraise et une fleur."
+          aspectRatio="3 / 4"
+          className="hs-art"
+          sizes="(max-width: 700px) 90vw, 380px"
+        />
+        <ImageSlot
+          src={elephant}
+          alt="Portrait au pointillé de la tête d’un éléphant et de ses défenses."
+          aspectRatio="3 / 4"
+          className="hs-art"
+          sizes="(max-width: 700px) 90vw, 380px"
+        />
       </div>
     </section>
   );
